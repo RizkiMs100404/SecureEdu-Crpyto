@@ -1,0 +1,138 @@
+{% extends "layout.html" %}
+{% set page_title = "Classical Cryptography Module" %}
+{% set page_subtitle = "Encryption & decryption learning module for ciphers" %}
+
+{% block content %}
+
+<p class="opacity-80 mb-6">
+    Modul ini digunakan sebagai sarana pembelajaran kriptografi klasik
+    untuk memahami konsep <b>enkripsi</b> dan <b>dekripsi</b> pada sistem informasi.
+    Algoritma yang tersedia meliputi
+    <b>Caesar</b>, <b>Vigenere</b>, <b>Playfair</b>, <b>Affine</b>, dan
+    <b>Hill Cipher (2×2)</b>.
+</p>
+
+<div class="bg-gradient-to-br from-slate-900/60 to-slate-800/40
+            border border-white/10 shadow-2xl rounded-3xl p-8
+            backdrop-blur-xl">
+
+    <form method="post" class="grid lg:grid-cols-2 gap-8">
+
+        <!-- LEFT PANEL -->
+        <div class="space-y-4">
+
+            <label class="text-sm text-gray-300">
+                Input Plaintext / Ciphertext
+            </label>
+
+            <textarea name="text" rows="6"
+                class="w-full p-4 rounded-2xl text-black
+                       shadow-inner border border-gray-300"
+                placeholder="Masukkan teks yang akan diproses...">
+{{ request.form.text or "" }}</textarea>
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <div>
+                    <label class="text-sm text-gray-300">
+                        Cipher Algorithm
+                    </label>
+                    <select name="cipher"
+                        class="w-full p-3 rounded-2xl text-black border">
+                        <option value="caesar">Caesar Cipher</option>
+                        <option value="vigenere">Vigenere Cipher</option>
+                        <option value="playfair">Playfair Cipher</option>
+                        <option value="affine">Affine Cipher</option>
+                        <option value="hill">Hill Cipher (2x2)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-sm text-gray-300">
+                        Operation Mode
+                    </label>
+                    <select name="mode"
+                        class="w-full p-3 rounded-2xl text-black border">
+                        <option value="encrypt">Encrypt</option>
+                        <option value="decrypt">Decrypt</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="space-y-5">
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <div>
+                    <label class="text-sm text-gray-300">
+                        Shift Value (Caesar)
+                    </label>
+                    <input name="shift"
+                        class="w-full p-3 rounded-2xl text-black border"
+                        placeholder="Contoh: 3">
+                </div>
+
+                <div>
+                    <label class="text-sm text-gray-300">
+                        Cipher Key
+                    </label>
+                    <input name="key"
+                        class="w-full p-3 rounded-2xl text-black border"
+                        placeholder="Contoh: SECRET / MATRIX">
+                </div>
+
+                <div>
+                    <label class="text-sm text-gray-300">
+                        Affine Parameter a
+                    </label>
+                    <input name="a"
+                        class="w-full p-3 rounded-2xl text-black border"
+                        placeholder="Contoh: 5">
+                </div>
+
+                <div>
+                    <label class="text-sm text-gray-300">
+                        Affine Parameter b
+                    </label>
+                    <input name="b"
+                        class="w-full p-3 rounded-2xl text-black border"
+                        placeholder="Contoh: 8">
+                </div>
+
+            </div>
+
+            <button
+                class="w-full py-3 rounded-2xl font-semibold
+                       bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400
+                       shadow-lg shadow-indigo-500/30 border border-white/10
+                       hover:scale-[1.01] transition">
+                Process Cryptography
+            </button>
+
+        </div>
+
+    </form>
+
+    {% if result %}
+    <div class="mt-8 p-6 rounded-2xl border border-white/10
+                bg-slate-900/70 backdrop-blur-xl shadow-xl">
+
+        <div class="flex justify-between text-sm text-gray-300 mb-2">
+            <span>{{ result.cipher }} Algorithm</span>
+            <span>{{ result.mode|upper }}</span>
+        </div>
+
+        <div class="mt-2 p-4 rounded-xl font-mono text-emerald-300
+                    bg-black/60 border border-emerald-400/20 shadow-inner">
+            {{ result.output }}
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

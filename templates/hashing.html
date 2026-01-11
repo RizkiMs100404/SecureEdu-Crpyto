@@ -1,0 +1,172 @@
+{% extends "layout.html" %}
+{% set page_title = "Hashing & Integrity Module" %}
+{% set page_subtitle = "Document integrity validation for school information assets" %}
+
+{% block content %}
+
+<p class="opacity-80 mb-8 leading-relaxed">
+    Modul ini digunakan untuk melakukan <b>validasi integritas data akademik</b> dan
+    <b>dokumen resmi sekolah</b> dengan memanfaatkan algoritma hashing kriptografi
+    seperti <b>SHA-256</b>, <b>SHA-1</b>, dan <b>MD5</b> sebagai perbandingan edukatif.
+    Modul ini membantu memastikan bahwa data tidak mengalami perubahan selama proses
+    penyimpanan maupun distribusi.
+</p>
+
+<!-- ===================== GRID ===================== -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+    <!-- ============ HASH TEXT PANEL ============ -->
+    <div class="glass rounded-3xl p-6 card">
+
+        <h2 class="text-2xl mb-3">Hash Text</h2>
+        <p class="opacity-70 mb-3">
+            Digunakan untuk validasi pesan internal, memo sekolah,
+            atau informasi teks pada sistem akademik.
+        </p>
+
+        <form method="post" class="flex flex-col gap-3">
+
+            <textarea name="plain_text" rows="4"
+                class="p-3 rounded-xl text-black"
+                placeholder="Contoh: Pengumuman Ujian Semester Genap"
+            >{{ request.form.plain_text or "" }}</textarea>
+
+            <select name="algo_text" class="p-3 rounded-xl text-black">
+                {% for a in algorithms %}
+                <option value="{{a}}"
+                    {% if request.form.algo_text == a %}selected{% endif %}>
+                    {{a|upper}}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button name="hash_text_btn"
+                class="px-4 py-2 bg-emerald-500 rounded-xl w-fit">
+                Generate Hash
+            </button>
+        </form>
+
+        {% if result_text %}
+        <div class="mt-4 p-3 glass rounded-2xl">
+            <div class="text-cyan-300 text-sm mb-1">
+                {{ result_text.algorithm|upper }} Result
+            </div>
+            <div class="hashbox">{{ result_text.hash }}</div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- ============ HASH FILE PANEL ============ -->
+    <div class="glass rounded-3xl p-6 card">
+
+        <h2 class="text-2xl mb-3">Hash File Dokumen</h2>
+        <p class="opacity-70 mb-3">
+            Digunakan untuk memastikan file dokumen sekolah
+            tidak mengalami perubahan atau manipulasi.
+        </p>
+
+        <form method="post" enctype="multipart/form-data" class="flex flex-col gap-3">
+
+            <input type="file" name="file_input"
+                class="p-2 rounded-xl bg-white text-black">
+
+            <select name="algo_file" class="p-3 rounded-xl text-black">
+                {% for a in algorithms %}
+                <option value="{{a}}">{{a|upper}}</option>
+                {% endfor %}
+            </select>
+
+            <button name="hash_file_btn"
+                class="px-4 py-2 bg-indigo-500 rounded-xl w-fit">
+                Generate File Hash
+            </button>
+        </form>
+
+        {% if result_file %}
+        <div class="mt-4 glass p-3 rounded-2xl">
+            <div class="text-cyan-300 text-sm mb-1">
+                {{ result_file.filename }} — {{ result_file.algorithm|upper }}
+            </div>
+            <div class="hashbox">{{ result_file.hash }}</div>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+<!-- ============ VERIFY HASH PANEL ============ -->
+<div class="mt-10 glass rounded-3xl p-6">
+
+    <h2 class="text-2xl mb-2">Verify File Integrity</h2>
+
+    <p class="opacity-70 mb-4">
+        Digunakan dalam proses pengiriman dokumen
+        dari Tata Usaha → Kepala Sekolah → Arsip Digital
+        untuk memastikan keaslian file.
+    </p>
+
+    <form method="post" enctype="multipart/form-data"
+          class="grid md:grid-cols-3 gap-4">
+
+        <div>
+            <label>Upload Dokumen</label>
+            <input type="file" name="verify_file"
+                class="p-2 rounded-xl bg-white text-black w-full">
+        </div>
+
+        <div>
+            <label>Expected Hash</label>
+            <input type="text" name="expected_hash"
+                class="p-2 rounded-xl text-black w-full"
+                placeholder="Contoh: a7c4f3e9d2c1b8e0..."
+                value="{{ request.form.expected_hash or '' }}">
+        </div>
+
+        <div>
+            <label>Algorithm</label>
+            <select name="algo_verify" class="p-2 rounded-xl text-black w-full">
+                {% for a in algorithms %}
+                <option value="{{a}}"
+                    {% if request.form.algo_verify == a %}selected{% endif %}>
+                    {{a|upper}}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button name="verify_btn"
+            class="px-4 py-2 bg-amber-500 rounded-xl h-fit">
+            Verify Integrity
+        </button>
+    </form>
+
+    {% if verify_result %}
+    <div class="mt-4 p-4 rounded-2xl
+        {% if verify_result.match %}
+            bg-emerald-700/40
+        {% else %}
+            bg-red-700/40
+        {% endif %}">
+
+        <div class="mb-1">
+            Expected:
+            <span class="hashbox">{{ verify_result.expected }}</span>
+        </div>
+
+        <div>
+            Computed:
+            <span class="hashbox">{{ verify_result.computed }}</span>
+        </div>
+
+        <div class="mt-2 font-bold">
+            {% if verify_result.match %}
+            ✓ File Valid — Tidak Dimodifikasi
+            {% else %}
+            ✗ Hash Tidak Sama — Dokumen Berubah
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

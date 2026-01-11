@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>{{ title or "SecureEdu App" }}</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" type="image/png" sizes="32x32"
+      href="{{ url_for('static', filename='assets/logo.png') }}">
+<link rel="icon" type="image/png" sizes="16x16"
+      href="{{ url_for('static', filename='assets/logo.png') }}">
+
+
+<style>
+.glass {
+    backdrop-filter: blur(18px);
+    background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+    border: 1px solid rgba(255,255,255,.25);
+}
+
+.neon-border {
+    box-shadow:
+        0 0 20px rgba(0,255,255,.25),
+        inset 0 0 18px rgba(0,255,255,.12);
+}
+
+.card-hover { transition: .35s ease; }
+.card-hover:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow:
+        0 12px 28px rgba(0,0,0,.55),
+        0 0 30px rgba(0,255,255,.28);
+}
+
+.menu-active {
+    border-color: rgba(34,211,238,.9) !important;
+    background: linear-gradient(
+        135deg,
+        rgba(34,211,238,.25),
+        rgba(34,211,238,.08)
+    );
+    box-shadow:
+        0 0 25px rgba(34,211,238,.45),
+        inset 0 0 20px rgba(34,211,238,.15);
+    font-weight: 600;
+}
+</style>
+
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-cyan-900 text-white">
+
+<div class="flex h-screen">
+
+    <!-- SIDEBAR -->
+    <aside class="w-72 glass neon-border border-cyan-400/50 p-6 flex flex-col">
+
+        <div class="mb-8">
+            <h1 class="text-2xl font-bold tracking-wide">
+                SecureEdu Crypto
+            </h1>
+            <p class="text-cyan-300 text-sm mt-1">
+                Advanced Cryptography Suite
+            </p>
+        </div>
+
+        <nav class="flex flex-col gap-3">
+
+            <a href="/dashboard"
+               class="glass p-3 rounded-xl border border-white/20 hover:border-cyan-400/60 card-hover
+               {% if active_page == 'dashboard' %}menu-active{% endif %}">
+               Dashboard
+            </a>
+
+            <a href="/hashing"
+               class="glass p-3 rounded-xl border border-white/20 hover:border-emerald-400/60 card-hover
+               {% if active_page == 'hashing' %}menu-active{% endif %}">
+               Hashing & Integrity
+            </a>
+
+            <a href="/cipher"
+               class="glass p-3 rounded-xl border border-white/20 hover:border-indigo-400/60 card-hover
+               {% if active_page == 'cipher' %}menu-active{% endif %}">
+               Cipher Suite
+            </a>
+
+            <a href="/bruteforce"
+               class="glass p-3 rounded-xl border border-white/20 hover:border-rose-400/60 card-hover
+               {% if active_page == 'bruteforce' %}menu-active{% endif %}">
+               Brute Force
+            </a>
+
+            <a href="/case-study"
+               class="glass p-3 rounded-xl border border-white/20 hover:border-amber-400/60 card-hover
+               {% if active_page == 'case-study' %}menu-active{% endif %}">
+               Case Study
+            </a>
+
+        </nav>
+
+        <div class="mt-auto pt-4 text-sm opacity-80">
+            Logged in as: <b>{{ user }}</b><br>
+            <a href="/logout" class="text-red-300 hover:text-red-400">Logout</a>
+        </div>
+    </aside>
+
+
+    <!-- MAIN PANEL -->
+    <main class="flex-1 p-10 overflow-y-auto">
+
+        <!-- HEADER -->
+        <div class="flex justify-between items-center mb-6">
+
+            <div>
+                <h2 class="text-3xl font-semibold">
+                    {{ page_title or "Crypto Operations" }}
+                </h2>
+                <p class="opacity-80">
+                    {{ page_subtitle or "Secure processing of institutional data" }}
+                </p>
+            </div>
+
+            <div class="glass px-5 py-2 rounded-2xl border border-white/20">
+                <span class="text-cyan-300">Security Context:</span>
+                <b>School Information System</b>
+            </div>
+        </div>
+
+        <!-- PAGE CONTENT -->
+        {% block content %}{% endblock %}
+
+        <!-- FOOTER -->
+        <div class="mt-10 text-sm opacity-70">
+            SecureEdu Crypto Suite — Academic Cryptography School
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

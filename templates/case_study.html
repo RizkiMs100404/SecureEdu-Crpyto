@@ -1,0 +1,107 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="space-y-5">
+    <!-- 1. BACKGROUND -->
+    <div class="glass rounded-3xl p-8 border border-white/10">
+        <span class="text-xs tracking-widest text-cyan-400 uppercase">
+            Section 01
+        </span>
+        <h3 class="text-2xl font-semibold text-white mt-2 mb-3">
+            Background Problem
+        </h3>
+        <p class="opacity-80 leading-relaxed">
+            Sistem Informasi Sekolah menyimpan data sensitif seperti nilai akademik,
+            dokumen administrasi, dan laporan internal. Tanpa mekanisme keamanan
+            yang memadai, data tersebut berpotensi mengalami manipulasi,
+            pemalsuan, serta kebocoran informasi.
+        </p>
+    </div>
+
+    <!-- 2. THREATS -->
+    <div class="glass rounded-3xl p-8 border border-white/10">
+        <span class="text-xs tracking-widest text-rose-400 uppercase">
+            Section 02
+        </span>
+        <h3 class="text-2xl font-semibold text-white mt-2 mb-4">
+            Security Threats Identified
+        </h3>
+
+        <ul class="space-y-2 opacity-80 list-disc ml-6">
+            <li>Perubahan nilai siswa secara tidak sah</li>
+            <li>Pemalsuan dokumen akademik</li>
+            <li>Penyadapan data pada proses transmisi internal</li>
+        </ul>
+    </div>
+
+    <!-- 3. SOLUTION -->
+    <div class="glass rounded-3xl p-8 border border-white/10">
+        <span class="text-xs tracking-widest text-emerald-400 uppercase">
+            Section 03
+        </span>
+        <h3 class="text-2xl font-semibold text-white mt-2 mb-6">
+            Cryptographic Solution
+        </h3>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="p-5 rounded-2xl bg-black/40 border border-white/5">
+                <h4 class="font-semibold text-cyan-300 mb-2">
+                    Classical Cipher
+                </h4>
+                <p class="text-sm opacity-80 leading-relaxed">
+                    Digunakan untuk menyamarkan pesan internal sekolah
+                    melalui algoritma Caesar dan Affine Cipher sebagai
+                    media pembelajaran kriptografi klasik dan konsep
+                    kerahasiaan data.
+                </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-black/40 border border-white/5">
+                <h4 class="font-semibold text-cyan-300 mb-2">
+                    Hashing & Data Integrity
+                </h4>
+                <p class="text-sm opacity-80 leading-relaxed">
+                    Algoritma hash (SHA-256) diterapkan untuk menjamin
+                    integritas dokumen akademik sehingga setiap perubahan
+                    data dapat terdeteksi secara langsung.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. SIMULATION -->
+    <div class="glass rounded-3xl p-8 border border-white/10">
+        <span class="text-xs tracking-widest text-indigo-400 uppercase">
+            Section 04
+        </span>
+        <h3 class="text-2xl font-semibold text-white mt-2 mb-3">
+            Simulation Scenario
+        </h3>
+        <p class="opacity-80 leading-relaxed">
+            Dokumen nilai siswa dienkripsi sebelum dikirimkan dari
+            bagian Tata Usaha ke Kepala Sekolah. Hash dokumen dihitung
+            dan diverifikasi kembali setelah diterima untuk memastikan
+            bahwa data tidak mengalami modifikasi selama proses distribusi.
+        </p>
+    </div>
+
+    <!-- 5. CONCLUSION -->
+    <div class="glass rounded-3xl p-8 border border-emerald-400/40 bg-gradient-to-br from-emerald-500/10 to-transparent">
+        <span class="text-xs tracking-widest text-emerald-400 uppercase">
+            Final Section
+        </span>
+        <h3 class="text-2xl font-semibold text-emerald-300 mt-2 mb-3">
+            Conclusion
+        </h3>
+        <p class="opacity-90 leading-relaxed">
+            Studi kasus ini menunjukkan bahwa penerapan kriptografi
+            dapat meningkatkan keamanan Sistem Informasi Sekolah.
+            Meskipun menggunakan algoritma klasik, sistem ini efektif
+            sebagai media edukasi untuk memahami konsep dasar
+            kerahasiaan dan integritas data dalam sistem informasi.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

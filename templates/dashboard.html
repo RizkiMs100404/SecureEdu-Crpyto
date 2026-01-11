@@ -1,0 +1,150 @@
+{% extends "layout.html" %}
+{% set page_title = "Security Dashboard" %}
+{% set page_subtitle = "Operational overview of cryptographic controls & attack surface" %}
+
+{% block content %}
+
+<!-- LIVE SECURITY METRICS -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+
+    <!-- TOTAL ALGORITHMS -->
+    <div class="glass rounded-3xl p-6 border border-emerald-400/30">
+        <div class="text-sm opacity-70">Active Algorithms</div>
+        <div class="text-4xl font-semibold text-emerald-300 mt-1">
+            {{ total_algorithms }}
+        </div>
+        <div class="text-xs opacity-70 mt-2">
+            Hashing, Cipher, Cryptanalysis
+        </div>
+    </div>
+
+    <!-- CIPHER COUNT -->
+    <div class="glass rounded-3xl p-6 border border-indigo-400/30">
+        <div class="text-sm opacity-70">Cipher Modules</div>
+        <div class="text-4xl font-semibold text-indigo-300 mt-1">
+            {{ cipher_count }}
+        </div>
+        <div class="text-xs opacity-70 mt-2">
+            Classical Encryption Engine
+        </div>
+    </div>
+
+    <!-- BRUTE FORCE KEYSPACE -->
+    <div class="glass rounded-3xl p-6 border border-rose-400/30">
+        <div class="text-sm opacity-70">Brute-Force Keyspace</div>
+        <div class="text-4xl font-semibold text-rose-300 mt-1">
+            {{ bruteforce_keyspace }}
+        </div>
+        <div class="text-xs opacity-70 mt-2">
+            Caesar ({{ caesar_keys }}) ·
+            Affine ({{ affine_keys }}) ·
+            Vigenère ({{ vigenere_keys }})
+        </div>
+    </div>
+
+    <!-- SECURITY SCOPE -->
+    <div class="glass rounded-3xl p-6 border border-amber-400/30">
+        <div class="text-sm opacity-70">Security Scope</div>
+        <div class="text-4xl font-semibold text-amber-300 mt-1">
+            EDU
+        </div>
+        <div class="text-xs opacity-70 mt-2">
+            Academic Cryptography Environment
+        </div>
+    </div>
+
+</div>
+
+<!-- MODULE OVERVIEW -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+    <!-- HASHING -->
+    <a href="/hashing"
+       class="glass card-hover rounded-3xl p-6 border border-white/20">
+
+        <div class="flex justify-between items-start mb-4">
+            <h3 class="text-xl font-semibold">Hashing & Integrity</h3>
+            <span class="px-3 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-300">
+                LOW RISK
+            </span>
+        </div>
+
+        <p class="opacity-80 text-sm leading-relaxed mb-5">
+            Cryptographic hashing for document integrity, file verification,
+            salted credentials, and HMAC-based authentication.
+        </p>
+
+        <ul class="text-xs opacity-75 space-y-1">
+            <li>• MD5, SHA-1, SHA-256, SHA-512</li>
+            <li>• File & text hashing</li>
+            <li>• Salt & HMAC simulation</li>
+        </ul>
+    </a>
+
+    <!-- CIPHER -->
+    <a href="/cipher"
+       class="glass card-hover rounded-3xl p-6 border border-white/20">
+
+        <div class="flex justify-between items-start mb-4">
+            <h3 class="text-xl font-semibold">Cipher Suite</h3>
+            <span class="px-3 py-1 text-xs rounded-full bg-indigo-500/20 text-indigo-300">
+                MEDIUM RISK
+            </span>
+        </div>
+
+        <p class="opacity-80 text-sm leading-relaxed mb-5">
+            Classical encryption algorithms used to simulate confidentiality
+            controls in academic information systems.
+        </p>
+
+        <ul class="text-xs opacity-75 space-y-1">
+            <li>• Caesar & Vigenère Cipher</li>
+            <li>• Playfair & Affine Cipher</li>
+            <li>• Hill Cipher (2×2 Matrix)</li>
+        </ul>
+    </a>
+
+    <!-- BRUTE FORCE -->
+    <a href="/bruteforce"
+       class="glass card-hover rounded-3xl p-6 border border-white/20">
+
+        <div class="flex justify-between items-start mb-4">
+            <h3 class="text-xl font-semibold">Brute-Force Analysis</h3>
+            <span class="px-3 py-1 text-xs rounded-full bg-rose-500/20 text-rose-300">
+                HIGH RISK
+            </span>
+        </div>
+
+        <p class="opacity-80 text-sm leading-relaxed mb-5">
+            Exhaustive key search simulation to demonstrate weaknesses of
+            classical cryptographic systems.
+        </p>
+
+        <ul class="text-xs opacity-75 space-y-1">
+            <li>• Caesar exhaustive attack</li>
+            <li>• Affine key exhaustion</li>
+            <li>• Vigenère (key length 1–3)</li>
+        </ul>
+    </a>
+
+</div>
+
+<!-- SECURITY CONTEXT -->
+<div class="mt-8 glass rounded-3xl p-8 border border-cyan-400/30">
+
+    <h3 class="text-2xl font-semibold text-cyan-300 mb-3">
+        Security Context Overview
+    </h3>
+
+    <p class="opacity-85 leading-relaxed">
+        SecureEdu Crypto Suite is an academic cryptography platform designed to
+        demonstrate confidentiality, integrity, and cryptanalysis concepts
+        within a school information system context. The system integrates
+        hashing-based integrity checks, classical encryption mechanisms, and
+        simulated brute-force attacks to illustrate both defensive and offensive
+        perspectives in information security.
+    </p>
+
+</div>
+
+{% endblock %}
